@@ -28,4 +28,4 @@ jobs:
           cache-provider: basic
 
       - name: Build with Gradle
-        run: ./gradlew build -PlocalApi=false -Pobfuscate=false
+        run: ./gradlew build -PlocalApi=false

@@ -15,7 +15,6 @@ faststats = "0.33.0"
 scoreboard-library = "2.8.4"
 zonepractice-api = "2.13.0"
 shadow = "9.6.1"
-proguard = "7.10.0"
 hangar-publish = "0.1.4"
 spotless = "8.12.0"
 palantir-java-format = "2.103.0"
@@ -43,7 +42,6 @@ faststats-bukkit = { module = "dev.faststats.metrics:bukkit", version.ref = "fas
 scoreboard-library-api = { module = "net.megavex:scoreboard-library-api", version.ref = "scoreboard-library" }
 scoreboard-library-implementation = { module = "net.megavex:scoreboard-library-implementation", version.ref = "scoreboard-library" }
 zonepractice-api = { module = "com.github.ZoneDevelopement:ZonePracticePro-Api", version.ref = "zonepractice-api" }
-proguard-base = { module = "com.guardsquare:proguard-base", version.ref = "proguard" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }

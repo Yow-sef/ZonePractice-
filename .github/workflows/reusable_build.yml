@@ -106,10 +106,10 @@ jobs:
           echo "Build version set to $NEW_VERSION"
 
       - name: Build with Gradle
-        run: ./gradlew clean build -Pversion="${BUILD_VERSION}" -Pobfuscate="$PUBLISH_ARTIFACTS" --no-daemon --no-configuration-cache
+        run: ./gradlew clean build -Pversion="${BUILD_VERSION}" --no-daemon --no-configuration-cache
 
       - name: Run MySQL and end-to-end tests
-        run: ./gradlew :core:mysqlTest e2eTest -Pversion="${BUILD_VERSION}" -Pobfuscate="$PUBLISH_ARTIFACTS" --no-daemon --no-configuration-cache
+        run: ./gradlew :core:mysqlTest e2eTest -Pversion="${BUILD_VERSION}" --no-daemon --no-configuration-cache
 
       - name: Upload e2e server log
         if: failure()
@@ -130,15 +130,6 @@ jobs:
           name: ZonePractice-Pro-${{ env.BUILD_VERSION }}
           path: distribution/build/libs/ZonePractice-Pro-${{ env.BUILD_VERSION }}.jar
           if-no-files-found: error
-
-      - name: Upload Obfuscation Mapping
-        if: ${{ inputs.publish-artifacts == true }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ZonePractice-Pro-${{ env.BUILD_VERSION }}-mapping
-          path: core/build/obfuscated/mapping.txt
-          if-no-files-found: error
-          retention-days: 90
 
       - name: Resolve Dev Changelog Args
         if: ${{ !inputs.is-release-build }}
@@ -281,6 +272,5 @@ jobs:
           ./gradlew :distribution:publishPluginPublicationToHangar \
             --no-daemon --no-configuration-cache \
             -Pversion="${BUILD_VERSION}" \
-            -Pobfuscate="$PUBLISH_ARTIFACTS" \
             -PhangarChannel="$HANGAR_CHANNEL" \
             -PhangarGameVersions="$VERSIONS"
